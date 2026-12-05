@@ -1,0 +1,24 @@
+:root.theme-dark {
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --title-shadow-color: #ff0070;
+  --border-color: #ff0070;
+  --button-hover-border: rgba(255, 0, 112, 0.4);
+  --rec-color: #ff0070;
+  --section-title-bg: #ff0070;
+  --section-title-text: #000028;
+  --link-color: #f1b2ce;
+  --link-accent: #ff0070;
+  --header-cover: url(../images/cover-image-dark.png);
+  --footer-shadow: 2px 2px 0px #ff0070;
+}
+
+:root.theme-dark .header__rec {
+  display: flex;
+}
+
+:root.theme-dark .header__rec::after {
+  display: inline-block;
+}

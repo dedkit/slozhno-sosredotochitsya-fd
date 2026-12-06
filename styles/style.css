@@ -1,8 +1,15 @@
 .page {
   font-family: var(--font-family);
   background-color: var(--bg-color);
+  background-image: var(--header-cover);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .decorated-zone {
@@ -38,7 +45,9 @@
   background-color: var(--section-title-bg);
   color: var(--section-title-text);
   padding: 4px 10px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .header {
@@ -49,10 +58,6 @@
   justify-content: space-between;
   padding: var(--padding-mobile);
   padding-bottom: clamp(20px, 5vh, 40px);
-  background-image: var(--header-cover);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
 .header > * {
@@ -81,7 +86,9 @@
   border-radius: 50%;
   background-color: var(--rec-color);
   box-shadow: 0 0 4px 2px var(--rec-color);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .header__theme-menu {
@@ -92,10 +99,10 @@
 }
 
 .header__theme-menu-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-end;
+  position: static; 
+  align-self: flex-end;
+  margin-top: 50px;
+  z-index: 2;
 }
 
 .header__theme-menu-item {
@@ -110,7 +117,9 @@
   line-height: 18px;
   padding: 4px 13px;
   cursor: pointer;
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .header__theme-menu-button:hover {
@@ -142,7 +151,9 @@
   align-self: stretch;
   width: 100%;
   margin: auto 0;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
 .header__subtitle {
@@ -159,75 +170,47 @@
 }
 
 .section {
-  padding: 60px 0;
+  padding: 50px 0;
 }
 
 .section__title {
   font-size: var(--font-size-base);
   font-weight: bold;
   line-height: var(--line-height-base);
-  color: var(--text-color);
+  color: var(--accent-color);
   margin-bottom: 20px;
   transition: color 0.3s ease;
 }
 
-.why-hard__list,
-.what-reduces__list,
-.how-to-concentrate__list {
+.cards-list {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
 }
 
-.why-hard__item,
-.what-reduces__item,
-.how-to-concentrate__item {
+.card {
   width: 100%;
 }
 
-.why-hard__item-title,
-.what-reduces__item-title,
-.how-to-concentrate__item-title {
+.card-title {
   display: block;
   width: 100%;
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   margin-bottom: 10px;
-}
-
-.why-hard__item-title,
-.what-reduces__item-title {
   font-weight: bold;
 }
 
-.how-to-concentrate__item-title {
+.card-title_regular {
   font-weight: normal;
 }
 
-.why-hard__item-text,
-.what-reduces__item-text,
-.how-to-concentrate__item-text {
+.card-text {
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   color: var(--text-color);
   transition: color 0.3s ease;
-}
-
-.link {
-  color: var(--link-color);
-  text-decoration: none;
-  text-shadow: 2px 2px 0 var(--link-accent);
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.link:hover {
-  border-bottom: 1px solid var(--link-color);
-}
-
-.link:focus-visible {
-  outline: none;
-  border: 1px solid var(--link-color);
 }
 
 .how-to-concentrate__subtitle {
@@ -237,6 +220,24 @@
   font-weight: bold;
   line-height: var(--line-height-base);
   margin-bottom: 20px;
+}
+
+.link {
+  color: var(--link-color);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--link-accent);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.link:hover {
+  border-bottom: 1px solid var(--link-color);
+}
+
+.link:focus-visible {
+  outline: none;
+  border: 1px solid var(--link-color);
 }
 
 .gallery__title {
@@ -267,11 +268,26 @@
   display: block;
 }
 
-.gallery__image_sun { grid-area: sun; aspect-ratio: 355 / 142; }
-.gallery__image_ice { grid-area: ice; aspect-ratio: 355 / 355; }
-.gallery__image_tape { grid-area: tape; aspect-ratio: 355 / 237; }
-.gallery__image_street { grid-area: street; aspect-ratio: 355 / 237; }
-.gallery__image_books { grid-area: books; aspect-ratio: 355 / 355; }
+.gallery__image_sun {
+  grid-area: sun;
+  aspect-ratio: 355 / 142;
+}
+.gallery__image_ice {
+  grid-area: ice;
+  aspect-ratio: 355 / 355;
+}
+.gallery__image_tape {
+  grid-area: tape;
+  aspect-ratio: 355 / 237;
+}
+.gallery__image_street {
+  grid-area: street;
+  aspect-ratio: 355 / 237;
+}
+.gallery__image_books {
+  grid-area: books;
+  aspect-ratio: 355 / 355;
+}
 
 .footer {
   position: relative;
@@ -292,7 +308,9 @@
   text-shadow: var(--footer-shadow);
   text-align: center;
   margin: 0;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
 @media (min-width: 768px) {
@@ -342,6 +360,10 @@
     padding: 0 var(--padding-desktop);
   }
 
+  .section {
+    padding: 80px 0 0 0;
+  }
+
   .why-hard,
   .what-reduces,
   .how-to-concentrate {
@@ -357,11 +379,11 @@
     grid-column: 1;
   }
 
-  .why-hard__list {
+  .why-hard .cards-list {
     grid-column: 2;
   }
 
-  .what-reduces__list {
+  .what-reduces .cards-list {
     grid-column: 1 / -1;
     grid-row: 2;
   }
@@ -390,7 +412,7 @@
     min-height: 1024px;
     padding: var(--padding-desktop);
   }
-  
+
   .footer__title {
     font-size: 120px;
   }
@@ -406,36 +428,25 @@
   }
 
   .header__theme-menu {
-    top: var(--padding-desktop);
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    align-self: center;
+    margin-top: 0;
   }
+
   .header__theme-menu-list {
     flex-direction: row;
     align-items: center;
   }
 
-  .why-hard,
-  .how-to-concentrate {
-    grid-template-columns: 1fr 2fr;
-  }
-
-  .why-hard__list {
+  .why-hard .cards-list {
     display: grid;
     grid-template-rows: repeat(2, 1fr);
   }
 
-  .what-reduces__list {
+  .what-reduces .cards-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-
-  .how-to-concentrate__list {
-    display: flex;
-    flex-direction: column;
-  }
-
+  
   .gallery__grid {
     grid-template-columns: repeat(3, 1fr);
     grid-template-areas:
